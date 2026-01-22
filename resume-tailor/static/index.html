@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Tailor | AI Career Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --bg: #fafafa;
+            --bg-card: #ffffff;
+            --bg-input: #f5f5f7;
+            --text: #1d1d1f;
+            --text-secondary: #6e6e73;
+            --text-muted: #86868b;
+            --accent: #0071e3;
+            --accent-hover: #0077ed;
+            --accent-bg: rgba(0, 113, 227, 0.08);
+            --border: #d2d2d7;
+            --border-light: #e8e8ed;
+            --success: #34c759;
+            --error: #ff3b30;
+            --radius: 12px;
+            --shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Nav */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .nav-inner {
+            width: 100%;
+            max-width: 1120px;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 17px;
+            color: var(--text);
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 28px;
+            height: 28px;
+            background: var(--accent);
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-icon svg { width: 16px; height: 16px; fill: white; }
+        
+        .badge {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--accent);
+            background: var(--accent-bg);
+            padding: 4px 10px;
+            border-radius: 100px;
+        }
+        
+        /* Main */
+        main { padding: 60px 0 0; min-height: 100vh; }
+        
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+        
+        /* Hero */
+        .hero {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .hero h1 {
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            margin-bottom: 8px;
+        }
+        
+        .hero p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            max-width: 480px;
+            margin: 0 auto;
+        }
+        
+        /* Pipeline */
+        .pipeline {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 14px;
+            transition: all 0.25s ease;
+            min-width: 160px;
+        }
+        
+        .step.active {
+            border-color: var(--accent);
+            background: var(--accent-bg);
+            box-shadow: 0 4px 12px rgba(0,113,227,0.15);
+        }
+        
+        .step.done {
+            border-color: var(--success);
+            background: rgba(52,199,89,0.08);
+        }
+        
+        .step-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--bg-input);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+        }
+        
+        .step.active .step-icon { background: var(--accent); }
+        .step.done .step-icon { background: var(--success); }
+        
+        .step-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--text-secondary);
+            transition: fill 0.25s ease;
+        }
+        
+        .step.active .step-icon svg,
+        .step.done .step-icon svg { fill: white; }
+        
+        .step-text h3 { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+        .step-text span { font-size: 12px; color: var(--text-muted); }
+        
+        .connector {
+            width: 20px;
+            height: 2px;
+            background: var(--border-light);
+            border-radius: 1px;
+        }
+        
+        /* Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+        
+        @media (max-width: 840px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+        
+        /* Card */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+        
+        .card-head {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .card-head h2 { font-size: 14px; font-weight: 600; }
+        
+        .card-body { padding: 20px; }
+        
+        /* Form */
+        .field { margin-bottom: 16px; }
+        .field:last-of-type { margin-bottom: 20px; }
+        
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text);
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+        
+        input:focus, textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-bg);
+        }
+        
+        input::placeholder, textarea::placeholder { color: var(--text-muted); }
+        
+        textarea { min-height: 90px; resize: vertical; line-height: 1.5; }
+        
+        /* Upload */
+        .upload {
+            border: 2px dashed var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: var(--bg-input);
+        }
+        
+        .upload:hover {
+            border-color: var(--accent);
+            background: var(--accent-bg);
+        }
+        
+        .upload svg { width: 28px; height: 28px; fill: var(--text-muted); margin-bottom: 6px; }
+        .upload p { font-size: 12px; color: var(--text-secondary); }
+        .upload span { color: var(--accent); font-weight: 500; }
+        .upload input { display: none; }
+        
+        .file-name {
+            margin-top: 10px;
+            padding: 8px 12px;
+            background: var(--bg-input);
+            border-radius: 8px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            display: none;
+        }
+        
+        .file-name.show { display: flex; align-items: center; gap: 6px; }
+        
+        /* Button */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .btn-primary:hover:not(:disabled) {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,113,227,0.25);
+        }
+        
+        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+        
+        .btn svg { width: 16px; height: 16px; fill: currentColor; }
+        
+        .btn-secondary {
+            background: var(--bg-input);
+            color: var(--text);
+            border: 1px solid var(--border-light);
+        }
+        
+        .btn-secondary:hover { background: var(--border-light); }
+        
+        /* Progress */
+        .progress { display: none; margin-top: 20px; }
+        .progress.show { display: block; }
+        
+        .progress-bar {
+            height: 4px;
+            background: var(--bg-input);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+        
+        .progress-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .spinner {
+            width: 14px;
+            height: 14px;
+            border: 2px solid var(--border-light);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+        
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        /* Results */
+        .results { display: none; }
+        .results.show { display: block; }
+        
+        .tabs {
+            display: flex;
+            gap: 4px;
+            padding: 4px;
+            background: var(--bg-input);
+            border-radius: 10px;
+            margin-bottom: 14px;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 8px 14px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .tab:hover { color: var(--text); }
+        
+        .tab.active {
+            background: var(--bg-card);
+            color: var(--text);
+            box-shadow: var(--shadow);
+        }
+        
+        .output {
+            background: var(--bg-input);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 16px;
+            max-height: 360px;
+            overflow-y: auto;
+        }
+        
+        .output pre {
+            font-family: 'SF Mono', Monaco, monospace;
+            font-size: 12px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+        
+        .actions .btn { flex: 1; padding: 10px 14px; font-size: 12px; }
+        
+        /* Empty */
+        .empty {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .empty svg { width: 56px; height: 56px; fill: var(--border); margin-bottom: 14px; }
+        .empty h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+        .empty p { font-size: 13px; color: var(--text-secondary); max-width: 260px; margin: 0 auto; }
+        
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            padding: 12px 18px;
+            background: var(--text);
+            color: white;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            z-index: 200;
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .toast.success { background: var(--success); }
+        .toast.error { background: var(--error); }
+        .toast svg { width: 16px; height: 16px; fill: currentColor; }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 28px 20px;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+        
+        footer a { color: var(--text-secondary); text-decoration: none; }
+        footer a:hover { color: var(--accent); }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-inner">
+            <a href="/" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                </div>
+                Resume Tailor
+            </a>
+            <span class="badge">CrewAI</span>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+            <section class="hero">
+                <h1>Tailor your resume with AI</h1>
+                <p>Four specialized agents analyze jobs and optimize your application materials automatically.</p>
+            </section>
+
+            <section class="pipeline">
+                <div class="step" id="s1">
+                    <div class="step-icon"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div>
+                    <div class="step-text"><h3>Research</h3><span>Job analysis</span></div>
+                </div>
+                <div class="connector"></div>
+                <div class="step" id="s2">
+                    <div class="step-icon"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+                    <div class="step-text"><h3>Profile</h3><span>Build profile</span></div>
+                </div>
+                <div class="connector"></div>
+                <div class="step" id="s3">
+                    <div class="step-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg></div>
+                    <div class="step-text"><h3>Optimize</h3><span>Tailor resume</span></div>
+                </div>
+                <div class="connector"></div>
+                <div class="step" id="s4">
+                    <div class="step-icon"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg></div>
+                    <div class="step-text"><h3>Prepare</h3><span>Interview prep</span></div>
+                </div>
+            </section>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="card-head"><h2>Application Details</h2></div>
+                    <div class="card-body">
+                        <form id="form">
+                            <div class="field">
+                                <label>Job Posting URL</label>
+                                <input type="url" id="job-url" placeholder="https://company.com/careers/role" required>
+                            </div>
+                            <div class="field">
+                                <label>GitHub Profile</label>
+                                <input type="url" id="github-url" placeholder="https://github.com/username" required>
+                            </div>
+                            <div class="field">
+                                <label>Professional Summary</label>
+                                <textarea id="writeup" placeholder="Your experience, skills, and career goals..." required></textarea>
+                            </div>
+                            <div class="field">
+                                <label>Resume (Optional)</label>
+                                <div class="upload" id="upload">
+                                    <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+                                    <p><span>Click to upload</span> or drag file</p>
+                                    <input type="file" id="file" accept=".md,.txt">
+                                </div>
+                                <div class="file-name" id="fname"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg><span id="fname-text"></span></div>
+                            </div>
+                            <button type="submit" class="btn btn-primary" id="submit">
+                                <svg viewBox="0 0 24 24"><path d="M19 8l-4 4h3c0 3.31-2.69 6-6 6-1.01 0-1.97-.25-2.8-.7l-1.46 1.46C8.97 19.54 10.43 20 12 20c4.42 0 8-3.58 8-8h3l-4-4zM6 12c0-3.31 2.69-6 6-6 1.01 0 1.97.25 2.8.7l1.46-1.46C15.03 4.46 13.57 4 12 4c-4.42 0-8 3.58-8 8H1l4 4 4-4H6z"/></svg>
+                                Generate Tailored Resume
+                            </button>
+                        </form>
+                        <div class="progress" id="progress">
+                            <div class="progress-bar"><div class="progress-fill" id="fill"></div></div>
+                            <div class="progress-status"><div class="spinner"></div><span id="status">Starting...</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head"><h2>Generated Output</h2></div>
+                    <div class="card-body">
+                        <div class="empty" id="empty">
+                            <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                            <h3>No output yet</h3>
+                            <p>Fill the form and generate your tailored resume.</p>
+                        </div>
+                        <div class="results" id="results">
+                            <div class="tabs">
+                                <button class="tab active" data-t="resume">Resume</button>
+                                <button class="tab" data-t="interview">Interview Prep</button>
+                            </div>
+                            <div class="output"><pre id="out"></pre></div>
+                            <div class="actions">
+                                <button class="btn btn-secondary" onclick="copy()"><svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>Copy</button>
+                                <button class="btn btn-secondary" onclick="download()"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>Download</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>Built with <a href="https://crewai.com" target="_blank">CrewAI</a> · <a href="https://www.deeplearning.ai" target="_blank">DeepLearning.AI</a> Course</footer>
+
+    <div class="toast" id="toast"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg><span id="tmsg"></span></div>
+
+    <script>
+        let resume='', interview='', tab='resume';
+        const form=document.getElementById('form'), submit=document.getElementById('submit'),
+              progress=document.getElementById('progress'), fill=document.getElementById('fill'),
+              status=document.getElementById('status'), empty=document.getElementById('empty'),
+              results=document.getElementById('results'), out=document.getElementById('out'),
+              upload=document.getElementById('upload'), file=document.getElementById('file'),
+              fname=document.getElementById('fname'), fnameText=document.getElementById('fname-text');
+
+        upload.onclick=()=>file.click();
+        upload.ondragover=e=>{e.preventDefault();upload.style.borderColor='var(--accent)'};
+        upload.ondragleave=()=>upload.style.borderColor='var(--border)';
+        upload.ondrop=e=>{e.preventDefault();upload.style.borderColor='var(--border)';if(e.dataTransfer.files.length){file.files=e.dataTransfer.files;showFile()}};
+        file.onchange=showFile;
+        
+        function showFile(){if(file.files.length){fnameText.textContent=file.files[0].name;fname.classList.add('show')}}
+
+        document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+            document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+            t.classList.add('active');tab=t.dataset.t;render()
+        });
+
+        function render(){out.textContent=tab==='resume'?resume:interview}
+
+        function toast(msg,type='success'){
+            const t=document.getElementById('toast'),m=document.getElementById('tmsg');
+            t.className='toast '+type;m.textContent=msg;t.classList.add('show');
+            setTimeout(()=>t.classList.remove('show'),3000)
+        }
+
+        let anim;
+        function animate(){
+            const steps=['s1','s2','s3','s4'],msgs=['Analyzing job...','Building profile...','Optimizing resume...','Preparing interview...'];
+            let i=0;
+            anim=setInterval(()=>{
+                steps.forEach((s,j)=>{const e=document.getElementById(s);e.classList.remove('active','done');if(j<i)e.classList.add('done');if(j===i)e.classList.add('active')});
+                fill.style.width=((i+1)/4*100)+'%';status.textContent=msgs[i];i=(i+1)%4
+            },2500)
+        }
+
+        function stop(){
+            clearInterval(anim);
+            ['s1','s2','s3','s4'].forEach(s=>{const e=document.getElementById(s);e.classList.remove('active');e.classList.add('done')});
+            fill.style.width='100%'
+        }
+
+        form.onsubmit=async e=>{
+            e.preventDefault();
+            const jobUrl=document.getElementById('job-url').value,
+                  githubUrl=document.getElementById('github-url').value,
+                  writeup=document.getElementById('writeup').value;
+            let content=null;if(file.files.length)content=await file.files[0].text();
+
+            submit.disabled=true;progress.classList.add('show');empty.style.display='none';results.classList.remove('show');
+            animate();
+
+            try{
+                const r=await fetch('/tailor',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({job_posting_url:jobUrl,github_url:githubUrl,personal_writeup:writeup,resume_content:content})});
+                const d=await r.json();
+                if(d.success){resume=d.tailored_resume;interview=d.interview_materials;results.classList.add('show');render();toast('Resume tailored!')}
+                else throw new Error(d.detail||'Failed')
+            }catch(err){empty.style.display='block';toast(err.message,'error')}
+            finally{submit.disabled=false;progress.classList.remove('show');stop()}
+        };
+
+        function copy(){navigator.clipboard.writeText(tab==='resume'?resume:interview);toast('Copied!')}
+        function download(){
+            const text=tab==='resume'?resume:interview,name=tab==='resume'?'tailored_resume.md':'interview_prep.md';
+            const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/markdown'}));
+            a.download=name;a.click();toast('Downloaded!')
+        }
+
+        fetch('/health').then(r=>r.json()).then(d=>{if(d.status==='warning')toast(d.message,'error')}).catch(()=>toast('Server offline','error'))
+
+        // DEMO MODE for screenshots - use URL params: ?demo=1, ?demo=2, ?demo=3
+        const urlParams = new URLSearchParams(window.location.search);
+        const demoMode = urlParams.get('demo');
+        
+        if (demoMode) {
+            // Sample data
+            document.getElementById('job-url').value = 'https://openai.com/careers/machine-learning-engineer';
+            document.getElementById('github-url').value = 'https://github.com/johndoe';
+            document.getElementById('writeup').value = 'ML Engineer with 5+ years of experience in deep learning, NLP, and computer vision. Led teams at Google and Meta. Passionate about building AI systems that make a real-world impact. Strong Python, PyTorch, and TensorFlow skills.';
+            fnameText.textContent = 'john_doe_resume.md';
+            fname.classList.add('show');
+            
+            if (demoMode === '2') {
+                // Processing state
+                submit.disabled = true;
+                progress.classList.add('show');
+                fill.style.width = '50%';
+                status.textContent = 'Tailoring resume to match requirements...';
+                document.getElementById('s1').classList.add('done');
+                document.getElementById('s2').classList.add('done');
+                document.getElementById('s3').classList.add('active');
+            }
+            
+            if (demoMode === '3') {
+                // Results state
+                ['s1','s2','s3','s4'].forEach(s=>document.getElementById(s).classList.add('done'));
+                empty.style.display = 'none';
+                results.classList.add('show');
+                
+                resume = `# JOHN DOE
+**Machine Learning Engineer**
+
+## Summary
+Results-driven ML Engineer with 5+ years building production AI systems at Google and Meta. Specialized in deep learning architectures, NLP pipelines, and scalable ML infrastructure. Proven track record of delivering impactful AI solutions.
+
+## Technical Skills
+**Languages:** Python, C++, SQL, JavaScript
+**ML/AI:** PyTorch, TensorFlow, JAX, Hugging Face, LangChain
+**Infrastructure:** Kubernetes, Docker, AWS, GCP, MLflow
+**Specializations:** Large Language Models, Computer Vision, Recommendation Systems
+
+## Experience
+
+### Senior ML Engineer | Meta AI
+*Jan 2022 - Present*
+• Architected recommendation system serving 2B+ users, improving engagement by 23%
+• Led team of 5 engineers building multimodal AI features for Instagram
+• Reduced model inference latency by 40% through optimization techniques
+• Published 2 papers at NeurIPS on efficient transformer architectures
+
+### ML Engineer | Google Research
+*Mar 2019 - Dec 2021*
+• Developed NLP models for Google Search, processing 8.5B queries daily
+• Built automated ML pipeline reducing model deployment time by 60%
+• Collaborated with 20+ researchers on BERT-based language understanding
+
+## Education
+**M.S. Computer Science** - Stanford University, 2019
+**B.S. Computer Science** - MIT, 2017
+
+## Why OpenAI?
+Deeply aligned with OpenAI's mission to ensure AGI benefits humanity. Excited to contribute expertise in scalable ML systems to advance frontier AI research.`;
+                
+                interview = `# Interview Preparation Guide
+## For: Machine Learning Engineer at OpenAI
+
+---
+
+## 🎯 Key Questions to Prepare
+
+### Technical Questions
+
+**Q1: How would you approach building a scalable inference system for a large language model?**
+*Suggested Answer:* Focus on model optimization (quantization, distillation), infrastructure (load balancing, caching), and monitoring. Mention your experience at Meta with the 2B+ user recommendation system.
+
+**Q2: Explain the transformer architecture and recent improvements.**
+*Suggested Answer:* Cover attention mechanisms, positional encoding, and recent advances like Flash Attention, sparse attention. Reference your NeurIPS papers on efficient transformers.
+
+**Q3: How do you handle model drift in production?**
+*Suggested Answer:* Discuss monitoring strategies, A/B testing, continuous evaluation pipelines, and automated retraining triggers.
+
+### Behavioral Questions
+
+**Q4: Tell me about a challenging ML project you led.**
+*Suggested Answer:* Describe the Instagram multimodal AI project—the technical challenges, team leadership, and measurable impact (23% engagement improvement).
+
+**Q5: How do you prioritize between research exploration and shipping features?**
+*Suggested Answer:* Balance innovation with impact. Give examples of research that shipped and research you shelved.
+
+---
+
+## 💡 Questions to Ask the Interviewer
+
+1. What are the biggest technical challenges for the team right now?
+2. How does OpenAI approach the balance between safety and capability research?
+3. What does success look like in this role in the first 6 months?
+4. How are ML engineering and research teams structured?
+
+---
+
+## 📊 Key Metrics to Reference
+• 2B+ users served by your recommendation system
+• 23% engagement improvement
+• 40% latency reduction
+• 60% faster model deployment
+• 8.5B daily queries at Google
+
+Good luck! 🚀`;
+
+                render();
+            }
+        }
+    </script>
+</body>
+</html>
