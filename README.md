@@ -5,9 +5,11 @@ A collection of multi-agent AI systems built with CrewAI, featuring modern web i
 ## 📁 Projects
 
 ### 📝 Article Agents (`article-agents/`)
+
 Multi-agent article writing system that creates high-quality content through collaborative AI agents.
 
 **Features:**
+
 - **Content Planner**: Researches and outlines topics
 - **Content Writer**: Produces engaging articles
 - **Editor**: Reviews and improves content quality
@@ -15,9 +17,11 @@ Multi-agent article writing system that creates high-quality content through col
 - Uses Google Gemini API
 
 ### 🎧 Customer Support Agents (`customer-support-agents/`)
+
 Intelligent customer support system with three specialized agents working together.
 
 **Features:**
+
 - **Senior Support Representative**: Handles initial customer inquiries
 - **Support Quality Assurance**: Reviews and improves responses
 - **Escalation Engineer**: Manages complex technical issues
@@ -26,9 +30,11 @@ Intelligent customer support system with three specialized agents working togeth
 - Uses Google Gemini API
 
 ### 📄 Resume Tailor (`resume-tailor/`)
+
 AI-powered resume optimization and interview preparation system.
 
 **Features:**
+
 - **Resume Tailor**: Customizes resumes for specific job applications
 - **Interview Prep**: Generates relevant interview questions and answers
 - Web search integration for industry insights
@@ -38,34 +44,40 @@ AI-powered resume optimization and interview preparation system.
 ## 🚀 Quick Start
 
 ### Prerequisites
+
 - Python 3.8+
 - API keys for your preferred LLM provider
 
 ### Setup Each Project
 
 1. **Clone the repository:**
+
    ```bash
    git clone https://github.com/LaurentJoel/Agents.git
    cd Agents
    ```
 
 2. **Choose a project and navigate to it:**
+
    ```bash
    cd article-agents  # or customer-support-agents or resume-tailor
    ```
 
 3. **Install dependencies:**
+
    ```bash
    pip install -r requirements.txt
    ```
 
 4. **Set up environment variables:**
+
    ```bash
    cp .env.example .env
    # Edit .env with your API keys
    ```
 
 5. **Run the application:**
+
    ```bash
    python -m uvicorn server:app --reload
    ```
@@ -76,9 +88,11 @@ AI-powered resume optimization and interview preparation system.
 ## 🔧 API Keys Required
 
 ### For Article Agents & Customer Support Agents:
+
 - **Google Gemini API Key**: Get yours at [Google AI Studio](https://aistudio.google.com/apikey)
 
 ### For Resume Tailor:
+
 - **OpenAI API Key**: Get yours at [OpenAI Platform](https://platform.openai.com/api-keys)
 - **Serper API Key**: Get yours at [Serper.dev](https://serper.dev/)
 
